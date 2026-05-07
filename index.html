@@ -4,179 +4,266 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ONEMOVE 통합관리</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pretendard:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
-  --bg: #0a0a0a;
-  --surface: #141414;
-  --surface2: #1e1e1e;
-  --border: #2a2a2a;
-  --text: #f0f0f0;
-  --text2: #888;
-  --text3: #555;
-  --accent: #e8ff3c;
-  --danger: #ff4444;
-  --warning: #ff9900;
-  --success: #00cc66;
-  --info: #4488ff;
+  --bg: #f5f5f3;
+  --white: #ffffff;
+  --border: #e8e8e5;
+  --text: #1a1a1a;
+  --text2: #6b6b6b;
+  --text3: #aaa;
+  --blue: #2563eb;
+  --blue-light: #eff6ff;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --red: #dc2626;
+  --red-light: #fef2f2;
+  --orange: #ea580c;
+  --orange-light: #fff7ed;
+  --purple: #7c3aed;
+  --purple-light: #f5f3ff;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: 'Pretendard', sans-serif;
+  font-family: 'Geist', -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* 헤더 */
 header {
-  padding: 20px 24px;
+  background: var(--white);
   border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   position: sticky;
   top: 0;
-  background: var(--bg);
   z-index: 100;
 }
 .logo {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 28px;
-  letter-spacing: 3px;
-  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
 }
-.updated-at { font-size: 12px; color: var(--text3); }
-
-/* 메인 컨테이너 */
-main { padding: 24px; max-width: 900px; margin: 0 auto; }
-
-/* 섹션 타이틀 */
-.section-title {
+.logo span { color: var(--blue); }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.updated-chip {
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
   color: var(--text3);
-  text-transform: uppercase;
-  margin: 28px 0 12px;
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
 }
 
-/* 카드 그리드 */
+/* 메인 */
+main { padding: 20px; max-width: 860px; margin: 0 auto; }
+
+/* 섹션 */
+.section { margin-bottom: 20px; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.section-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.section-badge {
+  font-size: 11px;
+  color: var(--text3);
+  background: var(--border);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* 그리드 */
 .grid { display: grid; gap: 10px; }
 .g5 { grid-template-columns: repeat(5, 1fr); }
 .g4 { grid-template-columns: repeat(4, 1fr); }
 .g2 { grid-template-columns: repeat(2, 1fr); }
-@media(max-width: 600px) {
+@media(max-width: 640px) {
   .g5 { grid-template-columns: repeat(3, 1fr); }
   .g4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 400px) {
+  .g5 { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* 카드 */
 .card {
-  background: var(--surface);
+  background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 16px;
-  transition: border-color 0.2s, transform 0.15s;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
 }
 .card.clickable { cursor: pointer; }
-.card.clickable:hover { border-color: var(--accent); transform: translateY(-1px); }
-.card .lbl {
+.card.clickable:hover {
+  box-shadow: var(--shadow-md);
+  border-color: #d0d0cc;
+  transform: translateY(-1px);
+}
+.card-label {
   font-size: 11px;
+  font-weight: 500;
   color: var(--text2);
   margin-bottom: 8px;
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: space-between;
 }
-.card .lbl .arrow { color: var(--accent); font-size: 10px; }
-.card .val {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 32px;
-  letter-spacing: 1px;
+.card-label .arrow {
+  font-size: 14px;
+  color: var(--text3);
+  transition: transform 0.15s;
+}
+.card.clickable:hover .arrow { transform: translateX(2px); color: var(--blue); }
+.card-value {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
   line-height: 1;
+  color: var(--text);
 }
-.card .sub { font-size: 10px; color: var(--text3); margin-top: 4px; }
-.val.danger { color: var(--danger); }
-.val.warning { color: var(--warning); }
-.val.success { color: var(--success); }
-.val.info { color: var(--info); }
-.val.accent { color: var(--accent); }
+.card-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+/* 컬러 값 */
+.v-blue { color: var(--blue); }
+.v-green { color: var(--green); }
+.v-red { color: var(--red); }
+.v-orange { color: var(--orange); }
+.v-purple { color: var(--purple); }
+
+/* 컬러 카드 배경 */
+.card.c-blue { background: var(--blue-light); border-color: #bfdbfe; }
+.card.c-green { background: var(--green-light); border-color: #bbf7d0; }
+.card.c-red { background: var(--red-light); border-color: #fecaca; }
+.card.c-orange { background: var(--orange-light); border-color: #fed7aa; }
 
 /* 매출 카드 */
 .sales-card {
-  background: var(--surface);
+  background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 20px;
+  box-shadow: var(--shadow);
 }
-.sales-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-@media(max-width: 600px) { .sales-grid { grid-template-columns: repeat(2, 1fr); } }
-.sales-item .lbl { font-size: 11px; color: var(--text2); margin-bottom: 6px; }
-.sales-item .val {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 24px;
-  letter-spacing: 1px;
-}
-.progress-wrap { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
-.progress-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: var(--text2);
-  margin-bottom: 8px;
-}
-.progress-bar { height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
-.progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 1s ease; }
+.sales-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+@media(max-width: 600px) { .sales-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+.sales-item { padding: 0 20px; border-right: 1px solid var(--border); }
+.sales-item:first-child { padding-left: 0; }
+.sales-item:last-child { border-right: none; }
+@media(max-width: 600px) { .sales-item { padding: 0; border: none; } }
+.sales-label { font-size: 11px; font-weight: 500; color: var(--text2); margin-bottom: 6px; }
+.sales-value { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+.sales-sub { font-size: 10px; color: var(--text3); margin-top: 2px; }
 
-/* 드로어 오버레이 */
+/* 프로그레스 */
+.progress-section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.progress-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.progress-label { font-size: 12px; font-weight: 500; color: var(--text2); }
+.progress-value { font-size: 12px; color: var(--text3); }
+.progress-track { height: 6px; background: var(--bg); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; background: var(--blue); transition: width 1s cubic-bezier(0.4,0,0.2,1); }
+.progress-fill.good { background: var(--green); }
+.progress-fill.mid { background: var(--orange); }
+.progress-fill.low { background: var(--red); }
+
+/* 목표 입력 */
+.goal-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.goal-input {
+  flex: 1;
+  max-width: 140px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'Geist', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.goal-input:focus { border-color: var(--blue); background: var(--white); }
+.goal-btn {
+  padding: 6px 12px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Geist', sans-serif;
+  transition: opacity 0.15s;
+}
+.goal-btn:hover { opacity: 0.85; }
+
+/* 드로어 */
 .overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.7);
+  background: rgba(0,0,0,0.3);
   z-index: 200;
   align-items: flex-end;
   justify-content: center;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(2px);
 }
 .overlay.show { display: flex; }
 .drawer {
-  background: var(--surface);
-  border-radius: 16px 16px 0 0;
-  border-top: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 20px 20px 0 0;
   width: 100%;
-  max-width: 900px;
-  max-height: 80vh;
+  max-width: 860px;
+  max-height: 82vh;
   overflow-y: auto;
-  padding: 20px 24px;
+  box-shadow: 0 -8px 40px rgba(0,0,0,0.12);
 }
+.drawer-handle {
+  width: 36px; height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+.drawer-inner { padding: 16px 20px 32px; }
 .drawer-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
-  position: sticky;
-  top: 0;
-  background: var(--surface);
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
-.drawer-title { font-size: 16px; font-weight: 600; }
+.drawer-title { font-size: 15px; font-weight: 600; }
+.drawer-count { font-size: 12px; color: var(--text3); }
 .close-btn {
-  background: var(--surface2);
-  border: none;
-  color: var(--text2);
-  width: 28px;
-  height: 28px;
+  width: 28px; height: 28px;
+  background: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 50%;
-  font-size: 16px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 14px; color: var(--text2);
+  transition: background 0.15s;
 }
+.close-btn:hover { background: var(--border); }
 
 /* 회원 행 */
 .member-row {
@@ -186,317 +273,321 @@ main { padding: 24px; max-width: 900px; margin: 0 auto; }
   padding: 12px 0;
   border-bottom: 1px solid var(--border);
   gap: 12px;
+  border-radius: 8px;
+  transition: background 0.15s;
 }
 .member-row:last-child { border-bottom: none; }
+.member-row.contacted { background: #f0fdf4; padding: 10px 8px; margin: 0 -8px; }
 .member-info { flex: 1; min-width: 0; }
 .member-name { font-size: 14px; font-weight: 500; }
 .member-sub { font-size: 12px; color: var(--text2); margin-top: 2px; }
 .member-right { text-align: right; flex-shrink: 0; }
-.member-date { font-size: 12px; color: var(--info); }
-.member-pass { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* 뱃지 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge.success { background: var(--green-light); color: var(--green); }
+.badge.danger { background: var(--red-light); color: var(--red); }
+.badge.warning { background: var(--orange-light); color: var(--orange); }
+.badge.info { background: var(--blue-light); color: var(--blue); }
 
 /* 연락완료 버튼 */
 .contact-btn {
   padding: 7px 14px;
-  background: var(--accent);
-  color: #000;
+  background: var(--blue);
+  color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  font-family: 'Geist', sans-serif;
   white-space: nowrap;
-  font-family: 'Pretendard', sans-serif;
   transition: opacity 0.15s;
 }
 .contact-btn:hover { opacity: 0.85; }
-.contact-done {
+.contact-done { font-size: 12px; font-weight: 600; color: var(--green); }
+.contact-meta { font-size: 11px; color: var(--text3); margin-top: 2px; }
+.cancel-link {
   font-size: 11px;
-  color: var(--success);
-  font-weight: 600;
-  text-align: right;
-}
-.contact-info { font-size: 11px; color: var(--text3); margin-top: 2px; }
-.cancel-btn {
-  background: none;
-  border: 1px solid var(--border);
   color: var(--text3);
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 10px;
+  background: none;
+  border: none;
   cursor: pointer;
+  text-decoration: underline;
   margin-top: 4px;
-  font-family: 'Pretendard', sans-serif;
+  font-family: 'Geist', sans-serif;
 }
 
 /* 모달 */
-.modal-overlay {
+.modal-bg {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.8);
+  background: rgba(0,0,0,0.4);
   z-index: 300;
   align-items: center;
   justify-content: center;
+  backdrop-filter: blur(2px);
 }
-.modal-overlay.show { display: flex; }
+.modal-bg.show { display: flex; }
 .modal {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  background: var(--white);
+  border-radius: 16px;
   padding: 24px;
   width: 90%;
-  max-width: 360px;
+  max-width: 340px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
 }
-.modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
-.modal p { font-size: 13px; color: var(--text2); margin-bottom: 16px; }
+.modal-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.modal-sub { font-size: 13px; color: var(--text2); margin-bottom: 16px; }
 .modal select {
   width: 100%;
   padding: 10px 12px;
-  background: var(--surface2);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text);
+  border-radius: 10px;
   font-size: 14px;
+  font-family: 'Geist', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  outline: none;
   margin-bottom: 16px;
-  font-family: 'Pretendard', sans-serif;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
 }
 .modal-btns { display: flex; gap: 8px; }
 .modal-btns button {
-  flex: 1;
-  padding: 12px;
-  border-radius: 8px;
-  font-size: 14px;
+  flex: 1; padding: 11px;
+  border-radius: 10px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  font-family: 'Pretendard', sans-serif;
+  font-family: 'Geist', sans-serif;
   border: none;
+  transition: opacity 0.15s;
 }
-.btn-cancel { background: var(--surface2); color: var(--text2); }
-.btn-confirm { background: var(--accent); color: #000; }
+.btn-cancel { background: var(--bg); color: var(--text2); border: 1px solid var(--border) !important; }
+.btn-confirm { background: var(--blue); color: white; }
+.btn-confirm:hover { opacity: 0.85; }
 
 /* 로딩 */
-.loading { text-align: center; color: var(--text3); padding: 40px 0; font-size: 14px; }
-.dot-anim::after {
-  content: '';
-  animation: dots 1.5s infinite;
-}
-@keyframes dots {
-  0%,20%{content:'.'} 40%{content:'..'} 60%,100%{content:'...'}
-}
+.loading-state { text-align: center; padding: 40px 0; color: var(--text3); font-size: 14px; }
+.empty-state { text-align: center; padding: 32px 0; color: var(--text3); font-size: 13px; }
 
-/* 상태 뱃지 */
-.badge {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 600;
-}
-.badge.danger { background: rgba(255,68,68,0.15); color: var(--danger); }
-.badge.warning { background: rgba(255,153,0,0.15); color: var(--warning); }
-.badge.success { background: rgba(0,204,102,0.15); color: var(--success); }
-.badge.info { background: rgba(68,136,255,0.15); color: var(--info); }
-
-/* 구분선 */
-.divider {
-  height: 1px;
-  background: var(--border);
-  margin: 4px 0;
-}
-
-/* 목표매출 입력 */
-.goal-input-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 4px;
-}
-.goal-input {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text);
-  padding: 4px 8px;
-  font-size: 13px;
-  width: 120px;
-  font-family: 'Pretendard', sans-serif;
-}
-.goal-save-btn {
-  background: var(--accent);
-  border: none;
-  color: #000;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'Pretendard', sans-serif;
-}
+/* 구분 */
+.divider { height: 1px; background: var(--border); margin: 6px 0; }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">ONEMOVE</div>
-  <div class="updated-at" id="updated-at">로딩 중...</div>
+  <div class="logo">ONE<span>MOVE</span></div>
+  <div class="header-right">
+    <div class="updated-chip" id="updated-at">로딩 중...</div>
+  </div>
 </header>
 
 <main>
+
   <!-- 오늘 현황 -->
-  <div class="section-title">오늘 현황</div>
-  <div class="grid g5">
-    <div class="card">
-      <div class="lbl">금일 출석</div>
-      <div class="val info" id="today-count">—</div>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">오늘 현황</div>
     </div>
-    <div class="card">
-      <div class="lbl">일 매출</div>
-      <div class="val" id="today-revenue">—</div>
-    </div>
-    <div class="card">
-      <div class="lbl">체험권 발급</div>
-      <div class="val" id="trial1-count">—</div>
-    </div>
-    <div class="card">
-      <div class="lbl">카카오 문의</div>
-      <div class="val" id="kakao-inquiry">—</div>
-      <div class="sub">수동입력</div>
-    </div>
-    <div class="card">
-      <div class="lbl">유효 회원</div>
-      <div class="val" id="regular-count">—</div>
+    <div class="grid g5">
+      <div class="card c-blue">
+        <div class="card-label">금일 출석</div>
+        <div class="card-value v-blue" id="today-count">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">일 매출</div>
+        <div class="card-value" id="today-revenue">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">체험권 발급</div>
+        <div class="card-value" id="trial1-count">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">카카오 문의</div>
+        <div class="card-value" id="kakao-count">—</div>
+        <div class="card-sub">수동 입력</div>
+      </div>
+      <div class="card">
+        <div class="card-label">유효 회원</div>
+        <div class="card-value" id="regular-count">—</div>
+      </div>
     </div>
   </div>
 
   <!-- 이달 매출 -->
-  <div class="section-title" id="sales-title">이달 매출</div>
-  <div class="sales-card">
-    <div class="sales-grid">
-      <div class="sales-item">
-        <div class="lbl">목표매출</div>
-        <div class="val" id="month-goal">—</div>
-        <div class="goal-input-wrap">
-          <input class="goal-input" type="number" id="goal-input" placeholder="23480000">
-          <button class="goal-save-btn" onclick="saveGoal()">저장</button>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">이달 매출</div>
+      <div class="section-badge" id="year-month">—</div>
+    </div>
+    <div class="sales-card">
+      <div class="sales-grid">
+        <div class="sales-item">
+          <div class="sales-label">목표매출</div>
+          <div class="sales-value" id="month-goal">—</div>
+          <div class="goal-row">
+            <input class="goal-input" type="number" id="goal-input" placeholder="23480000">
+            <button class="goal-btn" onclick="saveGoal()">저장</button>
+          </div>
+        </div>
+        <div class="sales-item">
+          <div class="sales-label">누적 순매출</div>
+          <div class="sales-value v-blue" id="month-sale">—</div>
+        </div>
+        <div class="sales-item">
+          <div class="sales-label">잔여매출</div>
+          <div class="sales-value" id="remain-sale">—</div>
+        </div>
+        <div class="sales-item">
+          <div class="sales-label">달성률</div>
+          <div class="sales-value" id="achieve-rate">—</div>
         </div>
       </div>
-      <div class="sales-item">
-        <div class="lbl">누적 순매출</div>
-        <div class="val" id="month-net-sale">—</div>
-      </div>
-      <div class="sales-item">
-        <div class="lbl">잔여매출</div>
-        <div class="val" id="remain-sale">—</div>
-      </div>
-      <div class="sales-item">
-        <div class="lbl">달성률</div>
-        <div class="val" id="achieve-rate">—</div>
-      </div>
-    </div>
-    <div class="progress-wrap">
-      <div class="progress-label">
-        <span>달성률</span>
-        <span id="progress-label-text">—</span>
-      </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      <div class="progress-section">
+        <div class="progress-meta">
+          <div class="progress-label">매출 달성률</div>
+          <div class="progress-value" id="progress-text">—</div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- 이달 회원 동향 -->
-  <div class="section-title" id="member-title">이달 회원 동향</div>
-  <div class="grid g4">
-    <div class="card clickable" onclick="openDrawer('new')">
-      <div class="lbl">신규등록 <span class="arrow">›</span></div>
-      <div class="val success" id="month-new">—</div>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">이달 회원 동향</div>
     </div>
-    <div class="card clickable" onclick="openDrawer('renewal')">
-      <div class="lbl">재등록 <span class="arrow">›</span></div>
-      <div class="val info" id="month-renewal">—</div>
-    </div>
-    <div class="card clickable" onclick="openDrawer('withdrawal')">
-      <div class="lbl">탈퇴 <span class="arrow">›</span></div>
-      <div class="val danger" id="month-withdrawal">—</div>
-    </div>
-    <div class="card">
-      <div class="lbl">순증</div>
-      <div class="val" id="month-net">—</div>
+    <div class="grid g4">
+      <div class="card c-green clickable" onclick="openDrawer('new')">
+        <div class="card-label">신규등록 <span class="arrow">→</span></div>
+        <div class="card-value v-green" id="month-new">—</div>
+      </div>
+      <div class="card c-blue clickable" onclick="openDrawer('renewal')">
+        <div class="card-label">재등록 <span class="arrow">→</span></div>
+        <div class="card-value v-blue" id="month-renewal">—</div>
+      </div>
+      <div class="card c-red clickable" onclick="openDrawer('withdrawal')">
+        <div class="card-label">탈퇴 <span class="arrow">→</span></div>
+        <div class="card-value v-red" id="month-withdrawal">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">순증</div>
+        <div class="card-value" id="month-net">—</div>
+      </div>
     </div>
   </div>
 
   <!-- 관리 현황 -->
-  <div class="section-title">관리 현황</div>
-  <div class="grid g4">
-    <div class="card clickable" onclick="openNoVisitDrawer()">
-      <div class="lbl">미방문 10일+ <span class="arrow">›</span></div>
-      <div class="val warning" id="no-visit-10">—</div>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">관리 현황</div>
     </div>
-    <div class="card clickable" onclick="openDrawer('expiring')">
-      <div class="lbl">만료 임박 30일 <span class="arrow">›</span></div>
-      <div class="val danger" id="expiring-30">—</div>
-    </div>
-    <div class="card clickable" onclick="openTrial1Drawer()">
-      <div class="lbl">1회 체험권 <span class="arrow">›</span></div>
-      <div class="val" id="trial1-count2">—</div>
-    </div>
-    <div class="card clickable" onclick="openTrial7Drawer()">
-      <div class="lbl">1주일 체험권 <span class="arrow">›</span></div>
-      <div class="val" id="trial7-count">—</div>
+    <div class="grid g4">
+      <div class="card c-orange clickable" onclick="openNoVisitDrawer()">
+        <div class="card-label">미방문 10일+ <span class="arrow">→</span></div>
+        <div class="card-value v-orange" id="no-visit">—</div>
+      </div>
+      <div class="card c-red clickable" onclick="openDrawer('expiring')">
+        <div class="card-label">만료 임박 30일 <span class="arrow">→</span></div>
+        <div class="card-value v-red" id="expiring">—</div>
+      </div>
+      <div class="card clickable" onclick="openTrial1Drawer()">
+        <div class="card-label">1회 체험권 <span class="arrow">→</span></div>
+        <div class="card-value" id="trial1">—</div>
+      </div>
+      <div class="card clickable" onclick="openTrial7Drawer()">
+        <div class="card-label">1주일 체험권 <span class="arrow">→</span></div>
+        <div class="card-value" id="trial7">—</div>
+      </div>
     </div>
   </div>
+
 </main>
 
 <!-- 기본 드로어 -->
-<div class="overlay" id="overlay" onclick="closeOverlay(event, 'overlay')">
+<div class="overlay" id="overlay" onclick="closeIf(event,'overlay')">
   <div class="drawer">
-    <div class="drawer-header">
-      <div class="drawer-title" id="drawer-title">명단</div>
-      <button class="close-btn" onclick="closeDrawerById('overlay')">✕</button>
+    <div class="drawer-handle"></div>
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-title" id="drawer-title">명단</div>
+          <div class="drawer-count" id="drawer-count"></div>
+        </div>
+        <button class="close-btn" onclick="closeDrawer('overlay')">✕</button>
+      </div>
+      <div id="drawer-body"><div class="loading-state">불러오는 중...</div></div>
     </div>
-    <div id="drawer-content"><div class="loading dot-anim">로딩 중</div></div>
   </div>
 </div>
 
 <!-- 미방문 드로어 -->
-<div class="overlay" id="nv-overlay" onclick="closeOverlay(event, 'nv-overlay')">
+<div class="overlay" id="nv-overlay" onclick="closeIf(event,'nv-overlay')">
   <div class="drawer">
-    <div class="drawer-header">
-      <div class="drawer-title">미방문 10일+ 회원</div>
-      <button class="close-btn" onclick="closeDrawerById('nv-overlay')">✕</button>
+    <div class="drawer-handle"></div>
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-title">미방문 10일+ 회원</div>
+          <div class="drawer-count" id="nv-count"></div>
+        </div>
+        <button class="close-btn" onclick="closeDrawer('nv-overlay')">✕</button>
+      </div>
+      <div id="nv-body"><div class="loading-state">불러오는 중...</div></div>
     </div>
-    <div id="nv-content"><div class="loading dot-anim">로딩 중</div></div>
   </div>
 </div>
 
 <!-- 1회 체험권 드로어 -->
-<div class="overlay" id="t1-overlay" onclick="closeOverlay(event, 't1-overlay')">
+<div class="overlay" id="t1-overlay" onclick="closeIf(event,'t1-overlay')">
   <div class="drawer">
-    <div class="drawer-header">
-      <div class="drawer-title">1회 체험권 현황</div>
-      <button class="close-btn" onclick="closeDrawerById('t1-overlay')">✕</button>
+    <div class="drawer-handle"></div>
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <div class="drawer-title">1회 체험권 현황</div>
+        <button class="close-btn" onclick="closeDrawer('t1-overlay')">✕</button>
+      </div>
+      <div id="t1-body"><div class="loading-state">불러오는 중...</div></div>
     </div>
-    <div id="t1-content"><div class="loading dot-anim">로딩 중</div></div>
   </div>
 </div>
 
 <!-- 1주일 체험권 드로어 -->
-<div class="overlay" id="t7-overlay" onclick="closeOverlay(event, 't7-overlay')">
+<div class="overlay" id="t7-overlay" onclick="closeIf(event,'t7-overlay')">
   <div class="drawer">
-    <div class="drawer-header">
-      <div class="drawer-title">1주일 체험권 현황</div>
-      <button class="close-btn" onclick="closeDrawerById('t7-overlay')">✕</button>
+    <div class="drawer-handle"></div>
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <div class="drawer-title">1주일 체험권 현황</div>
+        <button class="close-btn" onclick="closeDrawer('t7-overlay')">✕</button>
+      </div>
+      <div id="t7-body"><div class="loading-state">불러오는 중...</div></div>
     </div>
-    <div id="t7-content"><div class="loading dot-anim">로딩 중</div></div>
   </div>
 </div>
 
 <!-- 연락완료 모달 -->
-<div class="modal-overlay" id="contact-modal">
+<div class="modal-bg" id="contact-modal">
   <div class="modal">
-    <h3 id="modal-name">연락완료 처리</h3>
-    <p>담당자를 선택해 주세요</p>
+    <div class="modal-title" id="modal-title">연락완료 처리</div>
+    <div class="modal-sub">담당자를 선택해 주세요</div>
     <select id="staff-select">
       <option value="">-- 담당자 선택 --</option>
       <option value="JIN">JIN</option>
@@ -516,295 +607,221 @@ const SUPABASE_KEY = 'sb_publishable_wFtAYxtu_dBTkvuzTphMRQ_P1sgvQ_c';
 const { createClient } = supabase;
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let summary = {};
 let pendingContact = null;
-let contactLog = JSON.parse(localStorage.getItem('contact_log') || '{}');
-let monthGoal = parseInt(localStorage.getItem('month_goal') || '0');
+let contactLog = JSON.parse(localStorage.getItem('onemove_contacts') || '{}');
+let monthGoal = parseInt(localStorage.getItem('onemove_goal') || '0');
 
-function fmtMoney(n) {
-  n = Number(n) || 0;
-  if (n === 0) return '0';
-  if (n >= 100000000) return (n/100000000).toFixed(1) + '억';
-  if (n >= 10000) return Math.round(n/10000) + '만';
-  return n.toLocaleString();
-}
-
-function setText(id, val) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = val;
-}
-
-function cleanExpiredContacts() {
+// 만료된 연락 기록 정리
+function cleanContacts() {
   const now = Date.now();
   let changed = false;
   Object.keys(contactLog).forEach(id => {
     if (contactLog[id].expireAt < now) { delete contactLog[id]; changed = true; }
   });
-  if (changed) localStorage.setItem('contact_log', JSON.stringify(contactLog));
+  if (changed) saveContacts();
 }
+function saveContacts() { localStorage.setItem('onemove_contacts', JSON.stringify(contactLog)); }
 
-async function loadDashboard() {
-  cleanExpiredContacts();
+function fmt(n) {
+  n = Number(n) || 0;
+  if (!n) return '0';
+  if (n >= 100000000) return (n/100000000).toFixed(1) + '억';
+  if (n >= 10000) return Math.round(n/10000) + '만';
+  return n.toLocaleString();
+}
+function set(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
 
-  const { data, error } = await sb.from('dashboard_summary').select('data, updated_at').eq('id', 1).single();
-  if (error || !data) { setText('updated-at', '데이터 없음 — 동기화 필요'); return; }
+async function init() {
+  cleanContacts();
+  const { data, error } = await sb.from('dashboard_summary').select('data,updated_at').eq('id',1).single();
+  if (error || !data) { set('updated-at', '동기화 필요'); return; }
 
-  summary = data.data;
-  const d = summary;
+  const d = data.data;
+  set('updated-at', d.updatedAt + ' 기준');
+  set('year-month', d.yearMonth);
+  set('today-count', d.todayCount ?? '—');
+  set('today-revenue', fmt(d.todayRevenue));
+  set('trial1-count', d.trial1Count ?? '—');
+  set('trial1', d.trial1Count ?? '—');
+  set('trial7', d.trial7Count ?? '—');
+  set('regular-count', d.regularCount ?? '—');
+  set('no-visit', d.noVisit10 ?? '—');
+  set('expiring', d.expiring30 ?? '—');
+  set('month-new', d.monthNew ?? '—');
+  set('month-renewal', d.monthRenewal ?? '—');
+  set('month-withdrawal', d.monthWithdrawal ?? '—');
 
-  setText('updated-at', d.updatedAt + ' 기준');
-  document.getElementById('sales-title').textContent = '이달 매출 — ' + d.yearMonth;
-  document.getElementById('member-title').textContent = '이달 회원 동향 — ' + d.yearMonth;
-
-  setText('today-count', d.todayCount || 0);
-  setText('today-revenue', fmtMoney(d.todayRevenue));
-  setText('trial1-count', d.trial1Count || 0);
-  setText('trial1-count2', d.trial1Count || 0);
-  setText('trial7-count', d.trial7Count || 0);
-  setText('regular-count', d.regularCount || 0);
-  setText('no-visit-10', d.noVisit10 || 0);
-  setText('expiring-30', d.expiring30 || 0);
+  const net = d.monthNet ?? 0;
+  set('month-net', (net >= 0 ? '+' : '') + net);
+  const netEl = document.getElementById('month-net');
+  if (netEl) netEl.className = 'card-value ' + (net >= 0 ? 'v-green' : 'v-red');
 
   // 매출
-  const netSale = d.monthNetSale || 0;
-  const remain = Math.max(monthGoal - netSale, 0);
-  const rate = monthGoal > 0 ? Math.round(netSale / monthGoal * 100) : 0;
+  const sale = d.monthNetSale || 0;
+  const remain = Math.max(monthGoal - sale, 0);
+  const rate = monthGoal > 0 ? Math.round(sale / monthGoal * 100) : 0;
+  set('month-goal', fmt(monthGoal));
+  set('month-sale', fmt(sale));
+  set('remain-sale', fmt(remain));
+  set('achieve-rate', rate + '%');
+  set('progress-text', fmt(sale) + ' / ' + fmt(monthGoal));
 
-  setText('month-goal', fmtMoney(monthGoal));
-  setText('month-net-sale', fmtMoney(netSale));
-  setText('remain-sale', fmtMoney(remain));
-  setText('achieve-rate', rate + '%');
-  setText('progress-label-text', fmtMoney(netSale) + ' / ' + fmtMoney(monthGoal));
-  document.getElementById('progress-fill').style.width = Math.min(rate, 100) + '%';
-
+  const fill = document.getElementById('progress-fill');
+  if (fill) {
+    fill.style.width = Math.min(rate, 100) + '%';
+    fill.className = 'progress-fill ' + (rate >= 100 ? 'good' : rate >= 50 ? 'mid' : 'low');
+  }
   const rateEl = document.getElementById('achieve-rate');
-  if (rateEl) rateEl.className = 'val ' + (rate >= 100 ? 'success' : rate >= 50 ? 'warning' : 'danger');
-
-  // 회원 동향
-  setText('month-new', d.monthNew || 0);
-  setText('month-renewal', d.monthRenewal || 0);
-  setText('month-withdrawal', d.monthWithdrawal || 0);
-  const net = (d.monthNet || 0);
-  setText('month-net', (net >= 0 ? '+' : '') + net);
-  const netEl = document.getElementById('month-net');
-  if (netEl) netEl.className = 'val ' + (net >= 0 ? 'success' : 'danger');
+  if (rateEl) rateEl.className = 'sales-value ' + (rate >= 100 ? 'v-green' : rate >= 50 ? 'v-orange' : 'v-red');
 }
 
 function saveGoal() {
-  const val = parseInt(document.getElementById('goal-input').value);
-  if (!val) return;
-  monthGoal = val;
-  localStorage.setItem('month_goal', val);
-  loadDashboard();
+  const v = parseInt(document.getElementById('goal-input').value);
+  if (!v) return;
+  monthGoal = v;
+  localStorage.setItem('onemove_goal', v);
+  init();
 }
 
 // 기본 드로어
 async function openDrawer(type) {
   document.getElementById('overlay').classList.add('show');
-  document.getElementById('drawer-content').innerHTML = '<div class="loading dot-anim">로딩 중</div>';
-
-  const titles = { new: '신규등록 회원', renewal: '재등록 회원', withdrawal: '탈퇴 회원', expiring: '만료 임박 회원' };
-  document.getElementById('drawer-title').textContent = titles[type] || '명단';
+  document.getElementById('drawer-body').innerHTML = '<div class="loading-state">불러오는 중...</div>';
+  const titles = { new:'신규등록 회원', renewal:'재등록 회원', withdrawal:'이달 탈퇴 회원', expiring:'만료 임박 회원' };
+  set('drawer-title', titles[type] || '명단');
 
   let rows = [];
   if (type === 'new') {
-    const { data } = await sb.from('member_registrations').select('*').eq('type', 'new').order('registered_at', { ascending: false });
-    rows = (data || []).map(m => ({ name: m.member_name, phone: m.phone, pass: m.pass_name, date: m.registered_at }));
+    const { data } = await sb.from('member_registrations').select('*').eq('type','new').order('registered_at',{ascending:false});
+    rows = (data||[]).map(m => ({ name:m.member_name, sub:m.pass_name, right:m.phone, date:m.registered_at }));
   } else if (type === 'renewal') {
-    const { data } = await sb.from('member_registrations').select('*').eq('type', 'renewal').order('registered_at', { ascending: false });
-    rows = (data || []).map(m => ({ name: m.member_name, phone: m.phone, pass: m.pass_name, date: m.registered_at }));
+    const { data } = await sb.from('member_registrations').select('*').eq('type','renewal').order('registered_at',{ascending:false});
+    rows = (data||[]).map(m => ({ name:m.member_name, sub:m.pass_name, right:m.phone, date:m.registered_at }));
   } else if (type === 'withdrawal') {
-    const { data } = await sb.from('member_withdrawals').select('*').order('ended_at', { ascending: false });
-    rows = (data || []).map(m => ({ name: m.member_name, phone: m.phone, pass: m.pass_name, date: m.ended_at }));
+    const { data } = await sb.from('member_withdrawals').select('*').order('ended_at',{ascending:false});
+    rows = (data||[]).map(m => ({ name:m.member_name, sub:m.pass_name, right:m.phone, date:m.ended_at }));
   } else if (type === 'expiring') {
     const now = new Date();
-    const in30 = new Date(now.getTime() + 30*24*60*60*1000).toISOString().substring(0,10);
-    const { data } = await sb.from('members').select('*')
-      .eq('is_holding', false).eq('is_special', false)
-      .not('ended_at', 'is', null)
-      .lte('ended_at', in30).gte('ended_at', now.toISOString().substring(0,10))
-      .order('ended_at');
-    rows = (data || []).map(m => {
-      const days = Math.floor((new Date(m.ended_at) - now) / (1000*60*60*24));
-      return { name: m.name, phone: m.phone, pass: m.pass_name, date: m.ended_at + ' (D-' + days + ')' };
+    const in30 = new Date(now.getTime()+30*24*60*60*1000).toISOString().substring(0,10);
+    const today = now.toISOString().substring(0,10);
+    const { data } = await sb.from('members').select('*').eq('is_holding',false).eq('is_special',false).not('ended_at','is',null).lte('ended_at',in30).gte('ended_at',today).order('ended_at');
+    rows = (data||[]).map(m => {
+      const days = Math.floor((new Date(m.ended_at)-now)/(1000*60*60*24));
+      return { name:m.name, sub:m.pass_name, right:m.phone, date:'D-'+days+' ('+m.ended_at+')' };
     });
   }
 
-  if (!rows.length) {
-    document.getElementById('drawer-content').innerHTML = '<div class="loading">해당 회원이 없습니다.</div>';
-    return;
-  }
-
-  document.getElementById('drawer-content').innerHTML = rows.map(m =>
-    '<div class="member-row"><div class="member-info"><div class="member-name">' + m.name +
-    '</div><div class="member-sub">' + m.pass + '</div></div>' +
-    '<div class="member-right"><div class="member-date">' + (m.date || '') +
-    '</div><div class="member-pass">' + (m.phone || '') + '</div></div></div>'
+  set('drawer-count', rows.length + '명');
+  if (!rows.length) { document.getElementById('drawer-body').innerHTML = '<div class="empty-state">해당 회원이 없습니다</div>'; return; }
+  document.getElementById('drawer-body').innerHTML = rows.map(r =>
+    '<div class="member-row"><div class="member-info"><div class="member-name">'+r.name+'</div><div class="member-sub">'+r.sub+'</div></div>'
+    +'<div class="member-right"><div class="member-sub">'+r.right+'</div><div class="member-sub" style="color:var(--blue)">'+r.date+'</div></div></div>'
   ).join('');
 }
 
 // 미방문 드로어
 async function openNoVisitDrawer() {
   document.getElementById('nv-overlay').classList.add('show');
-  document.getElementById('nv-content').innerHTML = '<div class="loading dot-anim">로딩 중</div>';
-
-  const now = new Date();
-  const { data } = await sb.from('members').select('*')
-    .eq('is_holding', false).eq('is_special', false)
-    .not('attended_at', 'is', null)
-    .gte('days_since', 10)
-    .order('days_since', { ascending: false });
-
-  if (!data || !data.length) {
-    document.getElementById('nv-content').innerHTML = '<div class="loading">미방문 회원이 없습니다.</div>';
-    return;
-  }
-
-  renderNoVisitList(data);
+  document.getElementById('nv-body').innerHTML = '<div class="loading-state">불러오는 중...</div>';
+  const { data } = await sb.from('members').select('*').eq('is_holding',false).eq('is_special',false).not('attended_at','is',null).gte('days_since',10).order('days_since',{ascending:false});
+  if (!data||!data.length) { document.getElementById('nv-body').innerHTML='<div class="empty-state">미방문 회원이 없습니다</div>'; return; }
+  set('nv-count', data.length + '명');
+  renderNvList(data);
 }
 
-function renderNoVisitList(members) {
-  const html = members.map(m => {
-    const contact = contactLog[m.id];
-    const col = m.days_since >= 30 ? 'var(--danger)' : m.days_since >= 20 ? 'var(--warning)' : 'var(--warning)';
-    const bg = contact ? 'background: rgba(0,204,102,0.05); border-radius: 8px; padding: 12px 8px; margin: 0 -8px;' : '';
-
-    const rightHtml = contact
-      ? '<div class="contact-done">✅ 연락완료</div><div class="contact-info">' + contact.date.substring(0,10) + ' · ' + contact.staff + '</div><button class="cancel-btn" onclick="cancelContact(' + m.id + ')">취소</button>'
-      : '<button class="contact-btn" onclick="openModal(' + m.id + ', \'' + m.name.replace(/'/g, "\\'") + '\')">연락완료</button>';
-
-    return '<div class="member-row" id="row-' + m.id + '" style="' + bg + '">' +
-      '<div class="member-info">' +
-      '<div class="member-name">' + m.name + '</div>' +
-      '<div class="member-sub">' + m.phone + ' · <b style="color:' + col + '">' + m.days_since + '일</b> 미방문</div>' +
-      '<div class="member-sub">' + (m.pass_name || '') + '</div>' +
-      '</div>' +
-      '<div class="member-right">' + rightHtml + '</div>' +
-      '</div>';
+function renderNvList(members) {
+  document.getElementById('nv-body').innerHTML = members.map(m => {
+    const c = contactLog[m.id];
+    const dayCol = m.days_since >= 30 ? 'var(--red)' : m.days_since >= 20 ? 'var(--orange)' : 'var(--orange)';
+    const rowCls = c ? 'member-row contacted' : 'member-row';
+    const right = c
+      ? '<div class="contact-done">✅ 연락완료</div><div class="contact-meta">'+c.date+' · '+c.staff+'</div><button class="cancel-link" onclick="cancelContact('+m.id+')">취소</button>'
+      : '<button class="contact-btn" onclick="openModal('+m.id+',\''+m.name.replace(/'/g,"\\'") +'\')">연락완료</button>';
+    return '<div class="'+rowCls+'" id="row-'+m.id+'">'
+      +'<div class="member-info"><div class="member-name">'+m.name+'</div>'
+      +'<div class="member-sub">'+m.phone+' · <b style="color:'+dayCol+'">'+m.days_since+'일</b> 미방문</div>'
+      +'<div class="member-sub">'+( m.pass_name||'')+'</div></div>'
+      +'<div class="member-right">'+right+'</div></div>';
   }).join('');
-  document.getElementById('nv-content').innerHTML = html;
 }
 
-// 1회 체험권 드로어
+// 1회 체험권
 async function openTrial1Drawer() {
   document.getElementById('t1-overlay').classList.add('show');
-  document.getElementById('t1-content').innerHTML = '<div class="loading dot-anim">로딩 중</div>';
-
-  const now = new Date().toISOString().substring(0,10);
-  const { data } = await sb.from('members').select('*')
-    .eq('pass_name', '1회 체험권')
-    .gte('ended_at', now)
-    .order('ended_at');
-
-  if (!data || !data.length) {
-    document.getElementById('t1-content').innerHTML = '<div class="loading">체험권 회원이 없습니다.</div>';
-    return;
-  }
-
-  document.getElementById('t1-content').innerHTML = data.map(m => {
-    const visited = m.attended_at;
-    const badge = visited
-      ? '<span class="badge success">✅ 방문함</span>'
-      : '<span class="badge danger">❌ 미방문</span>';
-    return '<div class="member-row"><div class="member-info">' +
-      '<div class="member-name">' + m.name + '</div>' +
-      '<div class="member-sub">' + m.phone + '</div>' +
-      '<div class="member-sub">만료일: ' + m.ended_at + ' · 잔여 ' + m.remaining + '회</div>' +
-      '</div><div class="member-right">' + badge + '</div></div>';
+  document.getElementById('t1-body').innerHTML = '<div class="loading-state">불러오는 중...</div>';
+  const today = new Date().toISOString().substring(0,10);
+  const { data } = await sb.from('members').select('*').eq('pass_name','1회 체험권').gte('ended_at',today).order('ended_at');
+  if (!data||!data.length) { document.getElementById('t1-body').innerHTML='<div class="empty-state">체험권 회원이 없습니다</div>'; return; }
+  document.getElementById('t1-body').innerHTML = data.map(m => {
+    const badge = m.attended_at
+      ? '<span class="badge success">방문함</span>'
+      : '<span class="badge danger">미방문</span>';
+    return '<div class="member-row"><div class="member-info"><div class="member-name">'+m.name+'</div>'
+      +'<div class="member-sub">'+m.phone+'</div>'
+      +'<div class="member-sub">만료 '+m.ended_at+' · 잔여 '+m.remaining+'회</div></div>'
+      +'<div class="member-right">'+badge+'</div></div>';
   }).join('');
 }
 
-// 1주일 체험권 드로어
+// 1주일 체험권
 async function openTrial7Drawer() {
   document.getElementById('t7-overlay').classList.add('show');
-  document.getElementById('t7-content').innerHTML = '<div class="loading dot-anim">로딩 중</div>';
-
+  document.getElementById('t7-body').innerHTML = '<div class="loading-state">불러오는 중...</div>';
   const now = new Date();
-  const { data } = await sb.from('members').select('*')
-    .eq('pass_name', '1주일 체험권')
-    .eq('pass_state', '사용중')
-    .order('ended_at');
-
-  if (!data || !data.length) {
-    document.getElementById('t7-content').innerHTML = '<div class="loading">체험권 회원이 없습니다.</div>';
-    return;
-  }
-
-  document.getElementById('t7-content').innerHTML = data.map(m => {
-    const days = Math.floor((new Date(m.ended_at) - now) / (1000*60*60*24));
-    const col = days <= 2 ? 'var(--danger)' : 'var(--text)';
-    return '<div class="member-row"><div class="member-info">' +
-      '<div class="member-name">' + m.name + '</div>' +
-      '<div class="member-sub">' + m.phone + '</div>' +
-      '<div class="member-sub">만료일: ' + m.ended_at + '</div>' +
-      '</div><div class="member-right"><div style="color:' + col + ';font-weight:600;font-size:14px;">잔여 ' + days + '일</div></div></div>';
+  const { data } = await sb.from('members').select('*').eq('pass_name','1주일 체험권').eq('pass_state','사용중').order('ended_at');
+  if (!data||!data.length) { document.getElementById('t7-body').innerHTML='<div class="empty-state">체험권 회원이 없습니다</div>'; return; }
+  document.getElementById('t7-body').innerHTML = data.map(m => {
+    const days = Math.floor((new Date(m.ended_at)-now)/(1000*60*60*24));
+    const badge = days <= 2 ? '<span class="badge danger">'+days+'일 남음</span>' : '<span class="badge info">'+days+'일 남음</span>';
+    return '<div class="member-row"><div class="member-info"><div class="member-name">'+m.name+'</div>'
+      +'<div class="member-sub">'+m.phone+'</div>'
+      +'<div class="member-sub">'+m.ended_at+' 만료</div></div>'
+      +'<div class="member-right">'+badge+'</div></div>';
   }).join('');
 }
 
-// 연락완료 모달
+// 연락완료
 function openModal(id, name) {
   pendingContact = { id, name };
-  document.getElementById('modal-name').textContent = name + ' 님 연락완료 처리';
+  set('modal-title', name + ' 님 연락완료');
   document.getElementById('contact-modal').classList.add('show');
 }
-
-function closeModal() {
-  document.getElementById('contact-modal').classList.remove('show');
-  pendingContact = null;
-}
+function closeModal() { document.getElementById('contact-modal').classList.remove('show'); pendingContact = null; }
 
 function confirmContact() {
   const staff = document.getElementById('staff-select').value;
-  if (!staff) { alert('담당자를 선택해 주세요!'); return; }
+  if (!staff) { alert('담당자를 선택해 주세요'); return; }
   if (!pendingContact) return;
-
   const { id, name } = pendingContact;
-  const now = new Date();
-  const dateStr = now.toISOString().substring(0,10);
-  const expireAt = now.getTime() + 5*24*60*60*1000;
-
-  contactLog[id] = { name, staff, date: dateStr, expireAt };
-  localStorage.setItem('contact_log', JSON.stringify(contactLog));
-
+  const today = new Date().toISOString().substring(0,10);
+  contactLog[id] = { name, staff, date: today, expireAt: Date.now() + 5*24*60*60*1000 };
+  saveContacts();
   closeModal();
-
-  // 즉시 UI 업데이트
-  const row = document.getElementById('row-' + id);
+  const row = document.getElementById('row-'+id);
   if (row) {
-    row.style.background = 'rgba(0,204,102,0.05)';
-    row.style.borderRadius = '8px';
-    row.style.padding = '12px 8px';
-    row.style.margin = '0 -8px';
+    row.className = 'member-row contacted';
     const right = row.querySelector('.member-right');
-    if (right) right.innerHTML = '<div class="contact-done">✅ 연락완료</div><div class="contact-info">' + dateStr + ' · ' + staff + '</div><button class="cancel-btn" onclick="cancelContact(' + id + ')">취소</button>';
+    if (right) right.innerHTML = '<div class="contact-done">✅ 연락완료</div><div class="contact-meta">'+today+' · '+staff+'</div><button class="cancel-link" onclick="cancelContact('+id+')">취소</button>';
   }
 }
 
 function cancelContact(id) {
   if (!confirm('연락완료를 취소할까요?')) return;
   delete contactLog[id];
-  localStorage.setItem('contact_log', JSON.stringify(contactLog));
-
-  const row = document.getElementById('row-' + id);
+  saveContacts();
+  const row = document.getElementById('row-'+id);
   if (row) {
-    row.style.background = '';
-    const right = row.querySelector('.member-right');
+    row.className = 'member-row';
     const name = row.querySelector('.member-name').textContent;
-    if (right) right.innerHTML = '<button class="contact-btn" onclick="openModal(' + id + ', \'' + name.replace(/'/g, "\\'") + '\')">연락완료</button>';
+    const right = row.querySelector('.member-right');
+    if (right) right.innerHTML = '<button class="contact-btn" onclick="openModal('+id+',\''+name.replace(/'/g,"\\'")+'\')">연락완료</button>';
   }
 }
 
-// 드로어 닫기
-function closeOverlay(e, id) {
-  if (e.target === document.getElementById(id)) closeDrawerById(id);
-}
+function closeIf(e, id) { if (e.target === document.getElementById(id)) closeDrawer(id); }
+function closeDrawer(id) { document.getElementById(id).classList.remove('show'); }
 
-function closeDrawerById(id) {
-  document.getElementById(id).classList.remove('show');
-}
-
-// 초기 로드
-loadDashboard();
+init();
 </script>
 </body>
 </html>
