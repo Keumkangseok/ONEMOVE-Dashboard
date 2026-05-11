@@ -35,8 +35,6 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
-
-/* 헤더 */
 header {
   background: var(--white);
   border-bottom: 1px solid var(--border);
@@ -49,13 +47,7 @@ header {
   top: 0;
   z-index: 100;
 }
-.logo {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.3px;
-  color: #1a2f5e;
-}
-.logo span { color: #1a2f5e; }
+.logo { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; color: #1a2f5e; }
 .header-right { display: flex; align-items: center; gap: 12px; }
 .updated-chip {
   font-size: 11px;
@@ -64,48 +56,23 @@ header {
   padding: 4px 10px;
   border-radius: 20px;
   border: 1px solid var(--border);
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
 }
-
-/* 메인 */
+.updated-chip.flash {
+  color: var(--green);
+  border-color: #bbf7d0;
+  background: var(--green-light);
+}
 main { padding: 20px; max-width: 860px; margin: 0 auto; }
-
-/* 섹션 */
 .section { margin-bottom: 20px; }
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.section-title {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text2);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.section-badge {
-  font-size: 11px;
-  color: var(--text3);
-  background: var(--border);
-  padding: 2px 8px;
-  border-radius: 10px;
-}
-
-/* 그리드 */
+.section-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.section-title { font-size: 12px; font-weight: 600; color: var(--text2); letter-spacing: 0.04em; text-transform: uppercase; }
+.section-badge { font-size: 11px; color: var(--text3); background: var(--border); padding: 2px 8px; border-radius: 10px; }
 .grid { display: grid; gap: 10px; }
 .g5 { grid-template-columns: repeat(5, 1fr); }
 .g4 { grid-template-columns: repeat(4, 1fr); }
-.g2 { grid-template-columns: repeat(2, 1fr); }
-@media(max-width: 640px) {
-  .g5 { grid-template-columns: repeat(3, 1fr); }
-  .g4 { grid-template-columns: repeat(2, 1fr); }
-}
-@media(max-width: 400px) {
-  .g5 { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* 카드 */
+@media(max-width: 640px) { .g5 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 400px) { .g5 { grid-template-columns: repeat(2, 1fr); } }
 .card {
   background: var(--white);
   border: 1px solid var(--border);
@@ -115,56 +82,37 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
   transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
 }
 .card.clickable { cursor: pointer; }
-.card.clickable:hover {
-  box-shadow: var(--shadow-md);
-  border-color: #d0d0cc;
-  transform: translateY(-1px);
-}
-.card-label {
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text2);
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.card-label .arrow {
-  font-size: 14px;
-  color: var(--text3);
-  transition: transform 0.15s;
-}
+.card.clickable:hover { box-shadow: var(--shadow-md); border-color: #d0d0cc; transform: translateY(-1px); }
+.card-label { font-size: 11px; font-weight: 500; color: var(--text2); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+.card-label .arrow { font-size: 14px; color: var(--text3); transition: transform 0.15s; }
 .card.clickable:hover .arrow { transform: translateX(2px); color: var(--blue); }
-.card-value {
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  line-height: 1;
-  color: var(--text);
-}
+.card-value { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; color: var(--text); }
 .card-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
 
-/* 컬러 값 */
+/* 카카오 수동 입력 */
+.kakao-body { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.kakao-val { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; line-height: 1; color: var(--text); min-width: 28px; }
+.kakao-btns { display: flex; flex-direction: column; gap: 3px; }
+.kakao-btn {
+  width: 22px; height: 22px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+  font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--text2); transition: background 0.15s; font-family: 'Geist', sans-serif; line-height: 1;
+}
+.kakao-btn:hover { background: var(--border); color: var(--text); }
+.kakao-reset { font-size: 10px; color: var(--text3); background: none; border: none; cursor: pointer; font-family: 'Geist', sans-serif; text-decoration: underline; margin-top: 3px; padding: 0; }
+.kakao-reset:hover { color: var(--red); }
+
 .v-blue { color: var(--blue); }
 .v-green { color: var(--green); }
 .v-red { color: var(--red); }
 .v-orange { color: var(--orange); }
-.v-purple { color: var(--purple); }
-
-/* 컬러 카드 배경 */
 .card.c-blue { background: var(--blue-light); border-color: #bfdbfe; }
 .card.c-green { background: var(--green-light); border-color: #bbf7d0; }
 .card.c-red { background: var(--red-light); border-color: #fecaca; }
 .card.c-orange { background: var(--orange-light); border-color: #fed7aa; }
 
-/* 매출 카드 */
-.sales-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: var(--shadow);
-}
+.sales-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); }
 .sales-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
 @media(max-width: 600px) { .sales-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
 .sales-item { padding: 0 20px; border-right: 1px solid var(--border); }
@@ -173,9 +121,6 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
 @media(max-width: 600px) { .sales-item { padding: 0; border: none; } }
 .sales-label { font-size: 11px; font-weight: 500; color: var(--text2); margin-bottom: 6px; }
 .sales-value { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
-.sales-sub { font-size: 10px; color: var(--text3); margin-top: 2px; }
-
-/* 프로그레스 */
 .progress-section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
 .progress-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .progress-label { font-size: 12px; font-weight: 500; color: var(--text2); }
@@ -185,362 +130,86 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
 .progress-fill.good { background: var(--green); }
 .progress-fill.mid { background: var(--orange); }
 .progress-fill.low { background: var(--red); }
-
-/* 목표 입력 */
 .goal-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-.goal-input {
-  flex: 1;
-  max-width: 140px;
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 13px;
-  font-family: 'Geist', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.15s;
-}
+.goal-input { flex: 1; max-width: 140px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; font-family: 'Geist', sans-serif; background: var(--bg); color: var(--text); outline: none; transition: border-color 0.15s; }
 .goal-input:focus { border-color: var(--blue); background: var(--white); }
-.goal-btn {
-  padding: 6px 12px;
-  background: var(--blue);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'Geist', sans-serif;
-  transition: opacity 0.15s;
-}
+.goal-btn { padding: 6px 12px; background: var(--blue); color: white; border: none; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Geist', sans-serif; transition: opacity 0.15s; }
 .goal-btn:hover { opacity: 0.85; }
 
-/* 드로어 */
-.overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.3);
-  z-index: 200;
-  align-items: flex-end;
-  justify-content: center;
-  backdrop-filter: blur(2px);
-}
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 200; align-items: flex-end; justify-content: center; backdrop-filter: blur(2px); }
 .overlay.show { display: flex; }
-.drawer {
-  background: var(--white);
-  border-radius: 20px 20px 0 0;
-  width: 100%;
-  max-width: 860px;
-  max-height: 82vh;
-  overflow-y: auto;
-  box-shadow: 0 -8px 40px rgba(0,0,0,0.12);
-}
-.drawer-handle {
-  width: 36px; height: 4px;
-  background: var(--border);
-  border-radius: 2px;
-  margin: 12px auto 0;
-}
+.drawer { background: var(--white); border-radius: 20px 20px 0 0; width: 100%; max-width: 860px; max-height: 82vh; overflow-y: auto; box-shadow: 0 -8px 40px rgba(0,0,0,0.12); }
+.drawer-handle { width: 36px; height: 4px; background: var(--border); border-radius: 2px; margin: 12px auto 0; }
 .drawer-inner { padding: 16px 20px 32px; }
-.drawer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-}
+.drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
 .drawer-title { font-size: 15px; font-weight: 600; }
 .drawer-count { font-size: 12px; color: var(--text3); }
-.close-btn {
-  width: 28px; height: 28px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; font-size: 14px; color: var(--text2);
-  transition: background 0.15s;
-}
+.close-btn { width: 28px; height: 28px; background: var(--bg); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; color: var(--text2); transition: background 0.15s; }
 .close-btn:hover { background: var(--border); }
-
-/* 회원 행 */
-.member-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
-  gap: 12px;
-  border-radius: 8px;
-  transition: background 0.15s;
-}
+.member-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); gap: 12px; border-radius: 8px; transition: background 0.15s; }
 .member-row:last-child { border-bottom: none; }
 .member-row.contacted { background: #f0fdf4; padding: 10px 8px; margin: 0 -8px; }
 .member-info { flex: 1; min-width: 0; }
 .member-name { font-size: 14px; font-weight: 500; }
 .member-sub { font-size: 12px; color: var(--text2); margin-top: 2px; }
 .member-right { text-align: right; flex-shrink: 0; }
-
-/* 뱃지 */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 600;
-}
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
 .badge.success { background: var(--green-light); color: var(--green); }
 .badge.danger { background: var(--red-light); color: var(--red); }
-.badge.warning { background: var(--orange-light); color: var(--orange); }
 .badge.info { background: var(--blue-light); color: var(--blue); }
-
-/* 연락완료 버튼 */
-.contact-btn {
-  padding: 7px 14px;
-  background: var(--blue);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'Geist', sans-serif;
-  white-space: nowrap;
-  transition: opacity 0.15s;
-}
+.contact-btn { padding: 7px 14px; background: var(--blue); color: white; border: none; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: 'Geist', sans-serif; white-space: nowrap; transition: opacity 0.15s; }
 .contact-btn:hover { opacity: 0.85; }
 .contact-done { font-size: 12px; font-weight: 600; color: var(--green); }
 .contact-meta { font-size: 11px; color: var(--text3); margin-top: 2px; }
-.cancel-link {
-  font-size: 11px;
-  color: var(--text3);
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-decoration: underline;
-  margin-top: 4px;
-  font-family: 'Geist', sans-serif;
-}
+.cancel-link { font-size: 11px; color: var(--text3); background: none; border: none; cursor: pointer; text-decoration: underline; margin-top: 4px; font-family: 'Geist', sans-serif; }
 
-/* 모달 */
-.modal-bg {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.4);
-  z-index: 300;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(2px);
-}
+.modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 300; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
 .modal-bg.show { display: flex; }
-.modal {
-  background: var(--white);
-  border-radius: 16px;
-  padding: 24px;
-  width: 90%;
-  max-width: 340px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-}
+.modal { background: var(--white); border-radius: 16px; padding: 24px; width: 90%; max-width: 340px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
 .modal-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
 .modal-sub { font-size: 13px; color: var(--text2); margin-bottom: 16px; }
-.modal select {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-size: 14px;
-  font-family: 'Geist', sans-serif;
-  background: var(--white);
-  color: var(--text);
-  outline: none;
-  margin-bottom: 16px;
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-}
+.modal select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-family: 'Geist', sans-serif; background: var(--white); color: var(--text); outline: none; margin-bottom: 16px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
 .modal-btns { display: flex; gap: 8px; }
-.modal-btns button {
-  flex: 1; padding: 11px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'Geist', sans-serif;
-  border: none;
-  transition: opacity 0.15s;
-}
+.modal-btns button { flex: 1; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Geist', sans-serif; border: none; transition: opacity 0.15s; }
 .btn-cancel { background: var(--bg); color: var(--text2); border: 1px solid var(--border) !important; }
 .btn-confirm { background: var(--blue); color: white; }
 .btn-confirm:hover { opacity: 0.85; }
 
-/* 로딩 */
 .loading-state { text-align: center; padding: 40px 0; color: var(--text3); font-size: 14px; }
 .empty-state { text-align: center; padding: 32px 0; color: var(--text3); font-size: 13px; }
 
-/* 새로고침 버튼 */
-.refresh-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text2);
-  cursor: pointer;
-  font-family: 'Geist', sans-serif;
-  transition: all 0.15s;
-}
+.refresh-btn { display: flex; align-items: center; gap: 6px; padding: 6px 14px; background: var(--white); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; font-weight: 500; color: var(--text2); cursor: pointer; font-family: 'Geist', sans-serif; transition: all 0.15s; }
 .refresh-btn:hover { background: var(--bg); border-color: #d0d0cc; color: var(--text); }
 .refresh-btn.loading { opacity: 0.6; pointer-events: none; }
-.refresh-icon { font-size: 14px; display: inline-block; transition: transform 0.5s; }
+.refresh-icon { font-size: 14px; display: inline-block; }
 .refresh-btn.loading .refresh-icon { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* 메모 패널 */
-.memo-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.2);
-  z-index: 400;
-  backdrop-filter: blur(1px);
-}
+.memo-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.2); z-index: 400; backdrop-filter: blur(1px); }
 .memo-overlay.show { display: block; }
-.memo-panel {
-  position: fixed;
-  top: 0;
-  right: -380px;
-  width: 360px;
-  height: 100vh;
-  background: var(--white);
-  border-left: 1px solid var(--border);
-  box-shadow: -8px 0 40px rgba(0,0,0,0.1);
-  z-index: 401;
-  transition: right 0.3s cubic-bezier(0.4,0,0.2,1);
-  display: flex;
-  flex-direction: column;
-}
+.memo-panel { position: fixed; top: 0; right: -380px; width: 360px; height: 100vh; background: var(--white); border-left: 1px solid var(--border); box-shadow: -8px 0 40px rgba(0,0,0,0.1); z-index: 401; transition: right 0.3s cubic-bezier(0.4,0,0.2,1); display: flex; flex-direction: column; }
 .memo-panel.show { right: 0; }
-.memo-header {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-shrink: 0;
-}
+.memo-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
 .memo-title { font-size: 15px; font-weight: 600; }
 .memo-date { font-size: 12px; color: var(--text3); margin-top: 2px; }
-.memo-close {
-  width: 28px; height: 28px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; font-size: 14px; color: var(--text2);
-  flex-shrink: 0;
-}
-.memo-tabs {
-  display: flex;
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.memo-tab {
-  flex: 1;
-  padding: 10px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text3);
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-family: 'Geist', sans-serif;
-  border-bottom: 2px solid transparent;
-  transition: all 0.15s;
-}
+.memo-close { width: 28px; height: 28px; background: var(--bg); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; color: var(--text2); flex-shrink: 0; }
+.memo-tabs { display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.memo-tab { flex: 1; padding: 10px; font-size: 12px; font-weight: 500; color: var(--text3); background: none; border: none; cursor: pointer; font-family: 'Geist', sans-serif; border-bottom: 2px solid transparent; transition: all 0.15s; }
 .memo-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
 .memo-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
-.memo-textarea {
-  width: 100%;
-  height: 200px;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-size: 13px;
-  font-family: 'Geist', sans-serif;
-  color: var(--text);
-  background: var(--bg);
-  resize: none;
-  outline: none;
-  line-height: 1.6;
-  transition: border-color 0.15s;
-}
+.memo-textarea { width: 100%; height: 200px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; font-family: 'Geist', sans-serif; color: var(--text); background: var(--bg); resize: none; outline: none; line-height: 1.6; transition: border-color 0.15s; }
 .memo-textarea:focus { border-color: var(--blue); background: var(--white); }
-.memo-save-btn {
-  width: 100%;
-  padding: 10px;
-  background: var(--blue);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'Geist', sans-serif;
-  margin-top: 10px;
-  transition: opacity 0.15s;
-}
+.memo-save-btn { width: 100%; padding: 10px; background: var(--blue); color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Geist', sans-serif; margin-top: 10px; transition: opacity 0.15s; }
 .memo-save-btn:hover { opacity: 0.85; }
 .memo-history { display: flex; flex-direction: column; gap: 12px; }
-.memo-entry {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px;
-}
+.memo-entry { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
 .memo-entry-date { font-size: 11px; font-weight: 600; color: var(--blue); margin-bottom: 6px; }
 .memo-entry-text { font-size: 13px; color: var(--text); line-height: 1.6; white-space: pre-wrap; }
-.memo-entry-del {
-  font-size: 11px;
-  color: var(--text3);
-  background: none;
-  border: none;
-  cursor: pointer;
-  float: right;
-  font-family: 'Geist', sans-serif;
-}
+.memo-entry-del { font-size: 11px; color: var(--text3); background: none; border: none; cursor: pointer; float: right; font-family: 'Geist', sans-serif; }
 .memo-empty { text-align: center; color: var(--text3); font-size: 13px; padding: 32px 0; }
-
-/* 메모 버튼 (헤더) */
-.memo-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  background: var(--blue);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  font-family: 'Geist', sans-serif;
-  transition: opacity 0.15s;
-}
+.memo-btn { display: flex; align-items: center; gap: 6px; padding: 6px 14px; background: var(--blue); color: white; border: none; border-radius: 8px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: 'Geist', sans-serif; transition: opacity 0.15s; }
 .memo-btn:hover { opacity: 0.85; }
-
-@media(max-width: 480px) {
-  .memo-panel { width: 100%; right: -100%; }
-}
+@media(max-width: 480px) { .memo-panel { width: 100%; right: -100%; } }
 </style>
 </head>
 <body>
@@ -552,19 +221,14 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
     <button class="refresh-btn" id="refresh-btn" onclick="refreshData()">
       <span class="refresh-icon">↻</span> 최신화
     </button>
-    <button class="memo-btn" onclick="openMemo()">
-      📝 메모
-    </button>
+    <button class="memo-btn" onclick="openMemo()">📝 메모</button>
   </div>
 </header>
 
 <main>
-
   <!-- 오늘 현황 -->
   <div class="section">
-    <div class="section-header">
-      <div class="section-title">오늘 현황</div>
-    </div>
+    <div class="section-header"><div class="section-title">오늘 현황</div></div>
     <div class="grid g5">
       <div class="card c-blue">
         <div class="card-label">금일 출석</div>
@@ -574,14 +238,23 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
         <div class="card-label">일 매출</div>
         <div class="card-value" id="today-revenue">—</div>
       </div>
+      <!-- ★ 이번 달 1회 체험권 발급 수 -->
       <div class="card">
         <div class="card-label">체험권 발급</div>
         <div class="card-value" id="trial1-count">—</div>
+        <div class="card-sub">이번 달 누적</div>
       </div>
+      <!-- 카카오 문의 수동 입력 -->
       <div class="card">
         <div class="card-label">카카오 문의</div>
-        <div class="card-value" id="kakao-count">—</div>
-        <div class="card-sub">수동 입력</div>
+        <div class="kakao-body">
+          <div class="kakao-val" id="kakao-count">0</div>
+          <div class="kakao-btns">
+            <button class="kakao-btn" onclick="adjustKakao(1)">＋</button>
+            <button class="kakao-btn" onclick="adjustKakao(-1)">－</button>
+          </div>
+        </div>
+        <button class="kakao-reset" onclick="resetKakao()">초기화</button>
       </div>
       <div class="card">
         <div class="card-label">유효 회원</div>
@@ -633,9 +306,7 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
 
   <!-- 이달 회원 동향 -->
   <div class="section">
-    <div class="section-header">
-      <div class="section-title">이달 회원 동향</div>
-    </div>
+    <div class="section-header"><div class="section-title">이달 회원 동향</div></div>
     <div class="grid g4">
       <div class="card c-green clickable" onclick="openDrawer('new')">
         <div class="card-label">신규등록 <span class="arrow">→</span></div>
@@ -658,9 +329,7 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
 
   <!-- 관리 현황 -->
   <div class="section">
-    <div class="section-header">
-      <div class="section-title">관리 현황</div>
-    </div>
+    <div class="section-header"><div class="section-title">관리 현황</div></div>
     <div class="grid g4">
       <div class="card c-orange clickable" onclick="openNoVisitDrawer()">
         <div class="card-label">미방문 10일+ <span class="arrow">→</span></div>
@@ -680,19 +349,14 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
       </div>
     </div>
   </div>
-
 </main>
 
 <!-- 기본 드로어 -->
 <div class="overlay" id="overlay" onclick="closeIf(event,'overlay')">
-  <div class="drawer">
-    <div class="drawer-handle"></div>
+  <div class="drawer"><div class="drawer-handle"></div>
     <div class="drawer-inner">
       <div class="drawer-header">
-        <div>
-          <div class="drawer-title" id="drawer-title">명단</div>
-          <div class="drawer-count" id="drawer-count"></div>
-        </div>
+        <div><div class="drawer-title" id="drawer-title">명단</div><div class="drawer-count" id="drawer-count"></div></div>
         <button class="close-btn" onclick="closeDrawer('overlay')">✕</button>
       </div>
       <div id="drawer-body"><div class="loading-state">불러오는 중...</div></div>
@@ -702,14 +366,10 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
 
 <!-- 미방문 드로어 -->
 <div class="overlay" id="nv-overlay" onclick="closeIf(event,'nv-overlay')">
-  <div class="drawer">
-    <div class="drawer-handle"></div>
+  <div class="drawer"><div class="drawer-handle"></div>
     <div class="drawer-inner">
       <div class="drawer-header">
-        <div>
-          <div class="drawer-title">미방문 10일+ 회원</div>
-          <div class="drawer-count" id="nv-count"></div>
-        </div>
+        <div><div class="drawer-title">미방문 10일+ 회원</div><div class="drawer-count" id="nv-count"></div></div>
         <button class="close-btn" onclick="closeDrawer('nv-overlay')">✕</button>
       </div>
       <div id="nv-body"><div class="loading-state">불러오는 중...</div></div>
@@ -719,8 +379,7 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
 
 <!-- 1회 체험권 드로어 -->
 <div class="overlay" id="t1-overlay" onclick="closeIf(event,'t1-overlay')">
-  <div class="drawer">
-    <div class="drawer-handle"></div>
+  <div class="drawer"><div class="drawer-handle"></div>
     <div class="drawer-inner">
       <div class="drawer-header">
         <div class="drawer-title">1회 체험권 현황</div>
@@ -733,8 +392,7 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
 
 <!-- 1주일 체험권 드로어 -->
 <div class="overlay" id="t7-overlay" onclick="closeIf(event,'t7-overlay')">
-  <div class="drawer">
-    <div class="drawer-handle"></div>
+  <div class="drawer"><div class="drawer-handle"></div>
     <div class="drawer-inner">
       <div class="drawer-header">
         <div class="drawer-title">1주일 체험권 현황</div>
@@ -763,16 +421,11 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
   </div>
 </div>
 
-<!-- 메모 오버레이 -->
+<!-- 메모 -->
 <div class="memo-overlay" id="memo-overlay" onclick="closeMemo()"></div>
-
-<!-- 메모 패널 -->
 <div class="memo-panel" id="memo-panel">
   <div class="memo-header">
-    <div>
-      <div class="memo-title">📝 일간 메모</div>
-      <div class="memo-date" id="memo-today-date"></div>
-    </div>
+    <div><div class="memo-title">📝 일간 메모</div><div class="memo-date" id="memo-today-date"></div></div>
     <button class="memo-close" onclick="closeMemo()">✕</button>
   </div>
   <div class="memo-tabs">
@@ -780,12 +433,10 @@ main { padding: 20px; max-width: 860px; margin: 0 auto; }
     <button class="memo-tab" id="tab-history" onclick="switchTab('history')">이전 기록</button>
   </div>
   <div class="memo-body">
-    <!-- 작성 탭 -->
     <div id="memo-write-panel">
       <textarea class="memo-textarea" id="memo-input" placeholder="오늘의 특이사항, 상담 내용, 주요 이슈 등을 기록하세요..."></textarea>
       <button class="memo-save-btn" onclick="saveMemo()">저장</button>
     </div>
-    <!-- 히스토리 탭 -->
     <div id="memo-history-panel" style="display:none;">
       <div class="memo-history" id="memo-history-list"></div>
     </div>
@@ -801,38 +452,55 @@ const sb = createClient(SUPABASE_URL, SUPABASE_KEY);
 let pendingContact = null;
 let contactLog = JSON.parse(localStorage.getItem('onemove_contacts') || '{}');
 let monthGoal = parseInt(localStorage.getItem('onemove_goal') || '0');
+const todayKey = new Date().toISOString().substring(0, 10);
 
-// 만료된 연락 기록 정리
+// ── 카카오 문의 ──
+function getKakaoCount() {
+  try { const s = JSON.parse(localStorage.getItem('onemove_kakao') || '{}'); return s.date === todayKey ? (s.count || 0) : 0; } catch(e) { return 0; }
+}
+function saveKakaoCount(n) { localStorage.setItem('onemove_kakao', JSON.stringify({ date: todayKey, count: n })); document.getElementById('kakao-count').textContent = n; }
+function adjustKakao(delta) { saveKakaoCount(Math.max(0, getKakaoCount() + delta)); }
+function resetKakao() { if (!confirm('카카오 문의 수를 0으로 초기화할까요?')) return; saveKakaoCount(0); }
+
+// ── 연락 기록 ──
 function cleanContacts() {
-  const now = Date.now();
-  let changed = false;
-  Object.keys(contactLog).forEach(id => {
-    if (contactLog[id].expireAt < now) { delete contactLog[id]; changed = true; }
-  });
+  const now = Date.now(); let changed = false;
+  Object.keys(contactLog).forEach(id => { if (contactLog[id].expireAt < now) { delete contactLog[id]; changed = true; } });
   if (changed) saveContacts();
 }
 function saveContacts() { localStorage.setItem('onemove_contacts', JSON.stringify(contactLog)); }
 
 function fmt(n) {
-  n = Number(n) || 0;
-  if (!n) return '0';
+  n = Number(n) || 0; if (!n) return '0';
   if (n >= 100000000) return (n/100000000).toFixed(1) + '억';
   if (n >= 10000) return Math.round(n/10000) + '만';
   return n.toLocaleString();
 }
 function set(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
 
+function flashChip(text) {
+  const chip = document.getElementById('updated-at');
+  chip.textContent = text;
+  chip.classList.add('flash');
+  setTimeout(() => chip.classList.remove('flash'), 2000);
+}
+
 async function init() {
   cleanContacts();
+  document.getElementById('kakao-count').textContent = getKakaoCount();
+
   const { data, error } = await sb.from('dashboard_summary').select('data,updated_at').eq('id',1).single();
   if (error || !data) { set('updated-at', '동기화 필요'); return; }
-
   const d = data.data;
-  set('updated-at', d.updatedAt + ' 기준');
+
+  flashChip(d.updatedAt + ' 기준');
   set('year-month', d.yearMonth);
   set('today-count', d.todayCount ?? '—');
   set('today-revenue', fmt(d.todayRevenue));
-  set('trial1-count', d.trial1Count ?? '—');
+
+  // ★ 이번 달 발급 수 (monthTrial1Count) 사용, 없으면 기존 trial1Count fallback
+  set('trial1-count', d.monthTrial1Count ?? d.trial1Count ?? '—');
+
   set('trial1', d.trial1Count ?? '—');
   set('trial7', d.trial7Count ?? '—');
   set('regular-count', d.regularCount ?? '—');
@@ -847,7 +515,6 @@ async function init() {
   const netEl = document.getElementById('month-net');
   if (netEl) netEl.className = 'card-value ' + (net >= 0 ? 'v-green' : 'v-red');
 
-  // 매출
   const sale = d.monthNetSale || 0;
   const remain = Math.max(monthGoal - sale, 0);
   const rate = monthGoal > 0 ? Math.round(sale / monthGoal * 100) : 0;
@@ -858,29 +525,21 @@ async function init() {
   set('progress-text', fmt(sale) + ' / ' + fmt(monthGoal));
 
   const fill = document.getElementById('progress-fill');
-  if (fill) {
-    fill.style.width = Math.min(rate, 100) + '%';
-    fill.className = 'progress-fill ' + (rate >= 100 ? 'good' : rate >= 50 ? 'mid' : 'low');
-  }
+  if (fill) { fill.style.width = Math.min(rate, 100) + '%'; fill.className = 'progress-fill ' + (rate >= 100 ? 'good' : rate >= 50 ? 'mid' : 'low'); }
   const rateEl = document.getElementById('achieve-rate');
   if (rateEl) rateEl.className = 'sales-value ' + (rate >= 100 ? 'v-green' : rate >= 50 ? 'v-orange' : 'v-red');
 }
 
 function saveGoal() {
   const v = parseInt(document.getElementById('goal-input').value);
-  if (!v) return;
-  monthGoal = v;
-  localStorage.setItem('onemove_goal', v);
-  init();
+  if (!v) return; monthGoal = v; localStorage.setItem('onemove_goal', v); init();
 }
 
-// 기본 드로어
 async function openDrawer(type) {
   document.getElementById('overlay').classList.add('show');
   document.getElementById('drawer-body').innerHTML = '<div class="loading-state">불러오는 중...</div>';
   const titles = { new:'신규등록 회원', renewal:'재등록 회원', withdrawal:'이달 탈퇴 회원', expiring:'만료 임박 회원' };
   set('drawer-title', titles[type] || '명단');
-
   let rows = [];
   if (type === 'new') {
     const { data } = await sb.from('member_registrations').select('*').eq('type','new').order('registered_at',{ascending:false});
@@ -896,12 +555,8 @@ async function openDrawer(type) {
     const in30 = new Date(now.getTime()+30*24*60*60*1000).toISOString().substring(0,10);
     const today = now.toISOString().substring(0,10);
     const { data } = await sb.from('members').select('*').eq('is_holding',false).eq('is_special',false).not('ended_at','is',null).lte('ended_at',in30).gte('ended_at',today).order('ended_at');
-    rows = (data||[]).map(m => {
-      const days = Math.floor((new Date(m.ended_at)-now)/(1000*60*60*24));
-      return { name:m.name, sub:m.pass_name, right:m.phone, date:'D-'+days+' ('+m.ended_at+')' };
-    });
+    rows = (data||[]).map(m => { const days = Math.floor((new Date(m.ended_at)-now)/(1000*60*60*24)); return { name:m.name, sub:m.pass_name, right:m.phone, date:'D-'+days+' ('+m.ended_at+')' }; });
   }
-
   set('drawer-count', rows.length + '명');
   if (!rows.length) { document.getElementById('drawer-body').innerHTML = '<div class="empty-state">해당 회원이 없습니다</div>'; return; }
   document.getElementById('drawer-body').innerHTML = rows.map(r =>
@@ -910,7 +565,6 @@ async function openDrawer(type) {
   ).join('');
 }
 
-// 미방문 드로어
 async function openNoVisitDrawer() {
   document.getElementById('nv-overlay').classList.add('show');
   document.getElementById('nv-body').innerHTML = '<div class="loading-state">불러오는 중...</div>';
@@ -921,29 +575,24 @@ async function openNoVisitDrawer() {
 }
 
 function renderNvList(members) {
-  // 연락완료한 회원은 맨 아래로
   const sorted = [...members].sort((a, b) => {
-    const aContacted = contactLog[a.id] ? 1 : 0;
-    const bContacted = contactLog[b.id] ? 1 : 0;
-    if (aContacted !== bContacted) return aContacted - bContacted;
+    const aC = contactLog[a.id] ? 1 : 0, bC = contactLog[b.id] ? 1 : 0;
+    if (aC !== bC) return aC - bC;
     return b.days_since - a.days_since;
   });
   document.getElementById('nv-body').innerHTML = sorted.map(m => {
     const c = contactLog[m.id];
-    const dayCol = m.days_since >= 30 ? 'var(--red)' : m.days_since >= 20 ? 'var(--orange)' : 'var(--orange)';
+    const dayCol = m.days_since >= 30 ? 'var(--red)' : 'var(--orange)';
     const rowCls = c ? 'member-row contacted' : 'member-row';
     const right = c
       ? '<div class="contact-done">✅ 연락완료</div><div class="contact-meta">'+c.date+' · '+c.staff+'</div><button class="cancel-link" onclick="cancelContact('+m.id+')">취소</button>'
-      : '<button class="contact-btn" onclick="openModal('+m.id+',\''+m.name.replace(/'/g,"\\'") +'\')">연락완료</button>';
-    return '<div class="'+rowCls+'" id="row-'+m.id+'">'
-      +'<div class="member-info"><div class="member-name">'+m.name+'</div>'
+      : '<button class="contact-btn" onclick="openModal('+m.id+',\''+m.name.replace(/'/g,"\\'")+'\')">연락완료</button>';
+    return '<div class="'+rowCls+'" id="row-'+m.id+'"><div class="member-info"><div class="member-name">'+m.name+'</div>'
       +'<div class="member-sub">'+m.phone+' · <b style="color:'+dayCol+'">'+m.days_since+'일</b> 미방문</div>'
-      +'<div class="member-sub">'+( m.pass_name||'')+'</div></div>'
-      +'<div class="member-right">'+right+'</div></div>';
+      +'<div class="member-sub">'+(m.pass_name||'')+'</div></div><div class="member-right">'+right+'</div></div>';
   }).join('');
 }
 
-// 1회 체험권
 async function openTrial1Drawer() {
   document.getElementById('t1-overlay').classList.add('show');
   document.getElementById('t1-body').innerHTML = '<div class="loading-state">불러오는 중...</div>';
@@ -951,17 +600,13 @@ async function openTrial1Drawer() {
   const { data } = await sb.from('members').select('*').eq('pass_name','1회 체험권').gte('ended_at',today).order('ended_at');
   if (!data||!data.length) { document.getElementById('t1-body').innerHTML='<div class="empty-state">체험권 회원이 없습니다</div>'; return; }
   document.getElementById('t1-body').innerHTML = data.map(m => {
-    const badge = m.attended_at
-      ? '<span class="badge success">방문함</span>'
-      : '<span class="badge danger">미방문</span>';
+    const badge = m.attended_at ? '<span class="badge success">방문함</span>' : '<span class="badge danger">미방문</span>';
     return '<div class="member-row"><div class="member-info"><div class="member-name">'+m.name+'</div>'
-      +'<div class="member-sub">'+m.phone+'</div>'
-      +'<div class="member-sub">만료 '+m.ended_at+' · 잔여 '+m.remaining+'회</div></div>'
+      +'<div class="member-sub">'+m.phone+'</div><div class="member-sub">만료 '+m.ended_at+' · 잔여 '+m.remaining+'회</div></div>'
       +'<div class="member-right">'+badge+'</div></div>';
   }).join('');
 }
 
-// 1주일 체험권
 async function openTrial7Drawer() {
   document.getElementById('t7-overlay').classList.add('show');
   document.getElementById('t7-body').innerHTML = '<div class="loading-state">불러오는 중...</div>';
@@ -972,18 +617,12 @@ async function openTrial7Drawer() {
     const days = Math.floor((new Date(m.ended_at)-now)/(1000*60*60*24));
     const badge = days <= 2 ? '<span class="badge danger">'+days+'일 남음</span>' : '<span class="badge info">'+days+'일 남음</span>';
     return '<div class="member-row"><div class="member-info"><div class="member-name">'+m.name+'</div>'
-      +'<div class="member-sub">'+m.phone+'</div>'
-      +'<div class="member-sub">'+m.ended_at+' 만료</div></div>'
+      +'<div class="member-sub">'+m.phone+'</div><div class="member-sub">'+m.ended_at+' 만료</div></div>'
       +'<div class="member-right">'+badge+'</div></div>';
   }).join('');
 }
 
-// 연락완료
-function openModal(id, name) {
-  pendingContact = { id, name };
-  set('modal-title', name + ' 님 연락완료');
-  document.getElementById('contact-modal').classList.add('show');
-}
+function openModal(id, name) { pendingContact = { id, name }; set('modal-title', name + ' 님 연락완료'); document.getElementById('contact-modal').classList.add('show'); }
 function closeModal() { document.getElementById('contact-modal').classList.remove('show'); pendingContact = null; }
 
 function confirmContact() {
@@ -993,8 +632,7 @@ function confirmContact() {
   const { id, name } = pendingContact;
   const today = new Date().toISOString().substring(0,10);
   contactLog[id] = { name, staff, date: today, expireAt: Date.now() + 5*24*60*60*1000 };
-  saveContacts();
-  closeModal();
+  saveContacts(); closeModal();
   const row = document.getElementById('row-'+id);
   if (row) {
     row.className = 'member-row contacted';
@@ -1005,8 +643,7 @@ function confirmContact() {
 
 function cancelContact(id) {
   if (!confirm('연락완료를 취소할까요?')) return;
-  delete contactLog[id];
-  saveContacts();
+  delete contactLog[id]; saveContacts();
   const row = document.getElementById('row-'+id);
   if (row) {
     row.className = 'member-row';
@@ -1019,18 +656,15 @@ function cancelContact(id) {
 function closeIf(e, id) { if (e.target === document.getElementById(id)) closeDrawer(id); }
 function closeDrawer(id) { document.getElementById(id).classList.remove('show'); }
 
-// ── 최신화 ──
 async function refreshData() {
   const btn = document.getElementById('refresh-btn');
   btn.classList.add('loading');
-  await init();
+  try { await init(); } catch(e) { await new Promise(r => setTimeout(r, 3000)); await init(); }
   btn.classList.remove('loading');
 }
 
 // ── 메모 ──
-const todayKey = new Date().toISOString().substring(0,10);
 const todayDisplay = new Date().toLocaleDateString('ko-KR', {year:'numeric',month:'long',day:'numeric'});
-
 function openMemo() {
   document.getElementById('memo-overlay').classList.add('show');
   document.getElementById('memo-panel').classList.add('show');
@@ -1039,12 +673,7 @@ function openMemo() {
   document.getElementById('memo-input').value = memos[todayKey] || '';
   switchTab('write');
 }
-
-function closeMemo() {
-  document.getElementById('memo-overlay').classList.remove('show');
-  document.getElementById('memo-panel').classList.remove('show');
-}
-
+function closeMemo() { document.getElementById('memo-overlay').classList.remove('show'); document.getElementById('memo-panel').classList.remove('show'); }
 function switchTab(tab) {
   document.getElementById('tab-write').classList.toggle('active', tab === 'write');
   document.getElementById('tab-history').classList.toggle('active', tab === 'history');
@@ -1052,39 +681,29 @@ function switchTab(tab) {
   document.getElementById('memo-history-panel').style.display = tab === 'history' ? 'block' : 'none';
   if (tab === 'history') renderMemoHistory();
 }
-
 function saveMemo() {
   const text = document.getElementById('memo-input').value.trim();
   const memos = JSON.parse(localStorage.getItem('onemove_memos') || '{}');
-  if (text) memos[todayKey] = text;
-  else delete memos[todayKey];
+  if (text) memos[todayKey] = text; else delete memos[todayKey];
   localStorage.setItem('onemove_memos', JSON.stringify(memos));
   const btn = document.querySelector('.memo-save-btn');
-  const orig = btn.textContent;
-  btn.textContent = '✅ 저장됨';
-  setTimeout(() => { btn.textContent = orig; }, 1500);
+  btn.textContent = '✅ 저장됨'; setTimeout(() => { btn.textContent = '저장'; }, 1500);
 }
-
 function renderMemoHistory() {
   const memos = JSON.parse(localStorage.getItem('onemove_memos') || '{}');
   const keys = Object.keys(memos).sort().reverse();
   const el = document.getElementById('memo-history-list');
   if (!keys.length) { el.innerHTML = '<div class="memo-empty">저장된 메모가 없습니다</div>'; return; }
   el.innerHTML = keys.map(d =>
-    '<div class="memo-entry">' +
-    '<button class="memo-entry-del" onclick="deleteMemo(\'' + d + '\')">삭제</button>' +
-    '<div class="memo-entry-date">' + d + '</div>' +
-    '<div class="memo-entry-text">' + memos[d].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</div>' +
-    '</div>'
+    '<div class="memo-entry"><button class="memo-entry-del" onclick="deleteMemo(\''+d+'\')">삭제</button>'
+    +'<div class="memo-entry-date">'+d+'</div>'
+    +'<div class="memo-entry-text">'+memos[d].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div></div>'
   ).join('');
 }
-
 function deleteMemo(d) {
   if (!confirm(d + ' 메모를 삭제할까요?')) return;
   const memos = JSON.parse(localStorage.getItem('onemove_memos') || '{}');
-  delete memos[d];
-  localStorage.setItem('onemove_memos', JSON.stringify(memos));
-  renderMemoHistory();
+  delete memos[d]; localStorage.setItem('onemove_memos', JSON.stringify(memos)); renderMemoHistory();
 }
 
 init();
