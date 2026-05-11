@@ -478,9 +478,13 @@ function fmt(n) {
 }
 function set(id, v) { const el = document.getElementById(id); if (el) el.textContent = v; }
 
-function flashChip(text) {
+// ★ 현재 시각을 "HH:MM 최신화" 형식으로 chip에 표시
+function flashChip() {
   const chip = document.getElementById('updated-at');
-  chip.textContent = text;
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  chip.textContent = hh + ':' + mm + ' 최신화';
   chip.classList.add('flash');
   setTimeout(() => chip.classList.remove('flash'), 2000);
 }
@@ -493,12 +497,14 @@ async function init() {
   if (error || !data) { set('updated-at', '동기화 필요'); return; }
   const d = data.data;
 
-  flashChip(d.updatedAt + ' 기준');
+  // ★ 버튼 누른 현재 시각으로 chip 갱신
+  flashChip();
+
   set('year-month', d.yearMonth);
   set('today-count', d.todayCount ?? '—');
   set('today-revenue', fmt(d.todayRevenue));
 
-  // ★ 이번 달 발급 수 (monthTrial1Count) 사용, 없으면 기존 trial1Count fallback
+  // 이번 달 발급 수 (monthTrial1Count), 없으면 trial1Count fallback
   set('trial1-count', d.monthTrial1Count ?? d.trial1Count ?? '—');
 
   set('trial1', d.trial1Count ?? '—');
@@ -510,7 +516,8 @@ async function init() {
   set('month-renewal', d.monthRenewal ?? '—');
   set('month-withdrawal', d.monthWithdrawal ?? '—');
 
-  const net = d.monthNet ?? 0;
+  // ★ 순증 = 신규 - 탈퇴 (재등록 제외)
+  const net = (d.monthNew ?? 0) - (d.monthWithdrawal ?? 0);
   set('month-net', (net >= 0 ? '+' : '') + net);
   const netEl = document.getElementById('month-net');
   if (netEl) netEl.className = 'card-value ' + (net >= 0 ? 'v-green' : 'v-red');
